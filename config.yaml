@@ -1,0 +1,62 @@
+paths:
+  corpus_dir: corpus
+  chroma_path: data/chroma
+  manifest_path: data/manifest.json
+  questions_path: questions.jsonl
+  results_path: results.jsonl
+
+docs:
+  - name: pathlib
+    file: pathlib.html
+    version: "3.12.16"
+    url: https://docs.python.org/3.12/library/pathlib.html
+  - name: os.path
+    file: os_path.html
+    version: "3.12.16"
+    url: https://docs.python.org/3.12/library/os.path.html
+  - name: datetime
+    file: datetime.html
+    version: "3.12.16"
+    url: https://docs.python.org/3.12/library/datetime.html
+
+llm:
+  provider: ollama
+  model: qwen2.5:3b
+  base_url: http://localhost:11434
+  temperature: 0.0
+  max_tokens: 256
+  context_tokens: 4096
+  keep_alive: 30m
+  timeout_s: 60  # per model call; below api.request_timeout_s
+
+embeddings:
+  provider: ollama
+  model: nomic-embed-text
+  base_url: http://localhost:11434
+  query_prefix: "search_query: "
+  document_prefix: "search_document: "
+  batch_size: 32
+  timeout_s: 60
+
+vector_store:
+  collection: python_docs
+
+chunking:
+  chunk_size_chars: 1500
+  chunk_overlap_chars: 320  # about 80 tokens
+
+retrieval:
+  top_k: 4
+  top_k_on_retry: 6
+  candidates_per_method: 30
+  rrf_k: 60
+
+workflow:
+  max_retrieval_retries: 1
+  max_generation_retries: 1
+  evidence_min_words: 4
+  evidence_min_overlap: 0.9
+
+api:
+  max_question_chars: 1000
+  request_timeout_s: 120

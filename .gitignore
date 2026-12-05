@@ -1,0 +1,19 @@
+# The brief must not be published
+GenAI_Test_Document_V2_02NOV26.pdf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Generated artifacts
+data/
+logs/
+
+# IDE
+.idea/
+.vscode/
+
+# Personal review notes, not part of the submission
+GUIDE.md
